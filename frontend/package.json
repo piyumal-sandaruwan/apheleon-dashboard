@@ -1,0 +1,47 @@
+{
+  "name": "apheleon-os",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "geist": "latest",
+    "lucide-react": "latest",
+    "motion": "latest",
+    "recharts": "3",
+    "@tanstack/react-table": "8",
+    "@tanstack/react-query": "5",
+    "@supabase/supabase-js": "2",
+    "@dnd-kit/core": "latest",
+    "react-hook-form": "latest",
+    "@hookform/resolvers": "latest",
+    "zod": "4",
+    "zustand": "latest",
+    "radix-ui": "latest",
+    "sonner": "latest",
+    "cmdk": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "tailwind-merge": "latest",
+    "tw-animate-css": "latest"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "eslint": "9",
+    "eslint-config-next": "16",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@types/node": "20",
+    "prettier": "3",
+    "playwright": "latest"
+  }
+}
