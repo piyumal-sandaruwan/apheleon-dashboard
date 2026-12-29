@@ -107,12 +107,32 @@ export function useData<T>(path: string) {
     enabled: !!path,
   });
 }
+const relatedQueries: Record<string, string[]> = {
+  orders: ["clients", "payments"],
+  invoices: ["orders"],
+  payments: ["orders", "invoices", "clients"],
+  tasks: ["projects"],
+  inquiries: ["clients", "leads"],
+  leads: ["inquiries", "clients"],
+  demos: ["portfolio"],
+};
+
 export function useSave() {
   const q = useQueryClient();
   return async (path: string, method = "POST", data?: unknown) => {
     try {
       const result = await request<Row>(path, method, data);
-      await q.invalidateQueries();
+      const kind = path.split("/")[0];
+      const affected = new Set([kind, ...(relatedQueries[kind] ?? [])]);
+      if (kind !== "me" && kind !== "notifications") {
+        affected.add("activity");
+        affected.add("overview");
+        affected.add("notifications");
+      }
+      await q.invalidateQueries({
+        predicate: ({ queryKey }) =>
+          affected.has(String(queryKey[0]).split(/[/?]/)[0]),
+      });
       toast.success("Saved");
       return result;
     } catch (e) {

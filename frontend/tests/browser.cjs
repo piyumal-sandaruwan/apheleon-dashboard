@@ -72,6 +72,20 @@ async function run() {
       await p.getByText("Revenue overview", { exact: true }).waitFor();
       await p.waitForTimeout(850);
       await snap("desktop");
+      const header = await p.locator("header").elementHandle();
+      const calls = [];
+      const track = (request) => {
+        if (request.url().startsWith(api + "/")) calls.push(request.url());
+      };
+      p.on("request", track);
+      for (const section of ["Tasks", "Projects", "Orders", "Overview"]) {
+        await btn(section).click();
+        await p.getByRole("heading", { name: section, exact: true }).waitFor();
+        assert.ok(await header.evaluate((node) => node.isConnected));
+      }
+      p.off("request", track);
+      assert.deepEqual(calls, []);
+      console.log("Sidebar navigation retained the workspace and made zero API calls");
       for (const width of [320, 375, 390, 768, 1024, 1366, 1440, 1920]) {
         await p.setViewportSize({ width, height: 900 });
         await p.waitForTimeout(330);

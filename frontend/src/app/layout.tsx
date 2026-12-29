@@ -1,4 +1,5 @@
 import "./globals.css";
+import Workspace from "@/workspace";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 export const metadata = {
@@ -9,7 +10,10 @@ export const metadata = {
 export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={GeistSans.variable + " " + GeistMono.variable}>
-      <body>{children}</body>
+      <body>
+        <Workspace />
+        {children}
+      </body>
     </html>
   );
 }

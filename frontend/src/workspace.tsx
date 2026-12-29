@@ -325,6 +325,20 @@ function Session() {
   return me.data ? <Shell profile={me.data} /> : <Loading />;
 }
 function Shell({ profile: p }: { profile: Profile }) {
+  const section = usePathname().split("/")[1] || "overview";
+  const dependencies: Record<string, string[]> = {
+    overview: ["orders", "tasks", "inquiries", "invoices"],
+    tasks: ["projects"],
+    orders: ["clients", "inquiries", "payments", "projects", "invoices"],
+    clients: ["orders", "projects", "payments", "invoices"],
+    projects: ["clients", "orders", "tasks"],
+    payments: ["clients", "orders", "invoices"],
+    invoices: ["clients", "orders"],
+    inquiries: ["clients", "leads", "demos"],
+    leads: ["clients", "demos"],
+    demos: ["clients", "leads"],
+  };
+  const needed = new Set([section, ...(dependencies[section] ?? [])]);
   const results = useQueries({
     queries: p.modules.map((k) => ({
       queryKey: [k],
@@ -356,8 +370,8 @@ function Shell({ profile: p }: { profile: Profile }) {
       <SidebarProvider>
         <Dashboard
           {...{ p, data, dark, choose }}
-          loading={results.some((r) => r.isLoading)}
-          failed={p.modules.filter((_, i) => results[i].isError)}
+          loading={results.some((r, i) => needed.has(p.modules[i]) && r.isLoading)}
+          failed={p.modules.filter((k, i) => needed.has(k) && results[i].isError)}
         />
       </SidebarProvider>
     </div>
